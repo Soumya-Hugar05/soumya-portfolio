@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens — "Signal" editorial system.
+  Warm paper and deep ink, one vermilion signal colour, and a cool teal
+  borrowed from MRI false-colour imagery as a quiet secondary.
+  Each theme is tuned on its own rather than inverted.
+*/
+:root {
+  --background: #f2efe8;
+  --surface: #faf8f3;
+  --surface-2: #e8e3d8;
+  --ink: #16140f;
+  --muted: #645f55;
+  --line: #d8d0c1;
+  --line-strong: #bdb3a1;
+  --accent: #c43e0c;
+  --accent-ink: #ffffff;
+  --accent-soft: #f5dccd;
+  --teal: #0d6e6b;
+  --signal: #c43e0c;
+  --ring: #c43e0c;
+  --shadow: 0 1px 0 rgb(22 20 15 / 0.04), 0 18px 40px -24px rgb(22 20 15 / 0.28);
+  --shadow-lg: 0 1px 0 rgb(22 20 15 / 0.05), 0 40px 80px -40px rgb(22 20 15 / 0.38);
+  --grain-opacity: 0.05;
+  --radius: 0.875rem;
+}
+
+.dark {
+  --background: #0b0b0a;
+  --surface: #131311;
+  --surface-2: #1c1b18;
+  --ink: #f0ede6;
+  --muted: #9b968b;
+  --line: #292723;
+  --line-strong: #3a3732;
+  --accent: #ff6b2c;
+  --accent-ink: #160800;
+  --accent-soft: #2b170d;
+  --teal: #54d2c6;
+  --signal: #ff6b2c;
+  --ring: #ff6b2c;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 20px 50px -30px rgb(0 0 0 / 0.9);
+  --shadow-lg: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 50px 100px -40px rgb(0 0 0 / 0.95);
+  --grain-opacity: 0.06;
+}
+
+/* Hue families: give each project and skill group its own personality. */
+.hue-teal { --hue: #0d6e6b; --hue-soft: #d3ebe7; }
+.hue-orange { --hue: #c43e0c; --hue-soft: #f5dccd; }
+.hue-blue { --hue: #2f55d4; --hue-soft: #dbe3fb; }
+.hue-green { --hue: #2e7d4f; --hue-soft: #d8eedf; }
+.hue-rose { --hue: #b3263f; --hue-soft: #f6d9de; }
+.dark .hue-teal { --hue: #54d2c6; --hue-soft: #0f2a28; }
+.dark .hue-orange { --hue: #ff6b2c; --hue-soft: #2b170d; }
+.dark .hue-blue { --hue: #7f9cff; --hue-soft: #151c33; }
+.dark .hue-green { --hue: #6fd39b; --hue-soft: #11261a; }
+.dark .hue-rose { --hue: #ff7d92; --hue-soft: #2d1318; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-signal: var(--signal);
+  --color-ring: var(--ring);
+  --color-hue: var(--hue, var(--accent));
+  --color-hue-soft: var(--hue-soft, var(--accent-soft));
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --shadow-soft: var(--shadow);
+  --shadow-lift: var(--shadow-lg);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Film grain over the whole page: one fixed layer, no blend modes. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Textures and patterns ───────────────────────────────────────────── */
+
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 16%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.line-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+.mask-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 10%, transparent 75%);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+}
+
+.hairline-x {
+  background-image: linear-gradient(to right, var(--line) 50%, transparent 0);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+/* Animated underline for text links */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover,
+.link-sweep:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Hero ambient light, transform-only animation */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 8%, 0) scale(1.08); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8%, -5%, 0) scale(1.12); }
+}
+.drift-a { animation: drift-a 22s ease-in-out infinite; }
+.drift-b { animation: drift-b 28s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 28s linear infinite; }
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track { animation: marquee 60s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue { animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.pulse-dot { animation: pulse-dot 2s ease-out infinite; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes dialog-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print: resume-friendly output */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body::before {
+    display: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  section {
+    break-inside: avoid-page;
+  }
+}
+
+/* Without JavaScript, show everything that would otherwise animate in. */
+.no-js [style*="opacity:0"],
+.no-js [style*="opacity: 0"] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
